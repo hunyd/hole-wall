@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>구멍 벽 통과하기</title>
+  <meta name="description" content="MediaPipe Image Segmenter로 내 상체 실루엣을 분리해 다가오는 벽의 구멍에 맞추는 게임">
+  <meta name="theme-color" content="#0e1420">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232f7cf6%22/%3E%3Ccircle cx=%2216%22 cy=%2211%22 r=%224%22 fill=%22%230e1420%22/%3E%3Cpath d=%22M8 28v-8a8 6 0 0 1 16 0v8z%22 fill=%22%230e1420%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="게임 화면"></canvas>
+  <video id="cam" playsinline muted></video>
+
+  <header id="hud" hidden>
+    <span id="hudWall">벽 1/10</span>
+    <span id="hudScore">0점</span>
+  </header>
+
+  <div id="lives" role="img" aria-label="목숨" hidden></div>
+
+  <div id="meter" hidden aria-hidden="true">
+    <div id="meterFill"></div>
+    <i class="mark good"></i>
+    <i class="mark perfect"></i>
+    <span id="meterText">0%</span>
+  </div>
+
+  <div id="msg" aria-live="polite" hidden></div>
+
+  <section id="intro" class="panel">
+    <h1>구멍 벽 통과하기</h1>
+    <p>벽이 다가옵니다. 구멍 모양대로 <b>상체 자세</b>를 잡아 통과하세요!</p>
+    <ul>
+      <li>머리부터 가슴까지 카메라에 보이게 서 주세요.</li>
+      <li>벽 10개 · 점점 빨라집니다. 목숨은 3개!</li>
+      <li>영상은 기기 안에서만 처리되고 어디에도 전송되지 않습니다.</li>
+    </ul>
+    <button id="btnStart" type="button" class="primary">카메라 켜고 시작</button>
+  </section>
+
+  <section id="over" class="panel" hidden>
+    <h2>결과</h2>
+    <p class="total"><span id="overScore">0</span><small> / 1000점</small></p>
+    <p id="overDetail"></p>
+    <p id="overRank"></p>
+    <button id="btnAgain" type="button" class="primary">다시하기</button>
+  </section>
+
+  <nav id="controls">
+    <button id="btnMirror" type="button" aria-pressed="true">거울 모드 ON</button>
+    <button id="btnCalib" type="button" hidden>자세 다시 재기</button>
+    <button id="btnRetry" type="button" hidden>모델 재시도</button>
+  </nav>
+
+  <div id="alerts" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
